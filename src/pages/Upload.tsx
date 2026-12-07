@@ -3,7 +3,8 @@ import { PageShell, primaryButton } from '../components/PageShell.tsx';
 import { copy } from '../copy/id.ts';
 import type { AnalysisErrorCode, AnalysisStep } from '../core/analyze.ts';
 import type { Stats } from '../core/types.ts';
-import { href } from '../router.ts';
+import { href, navigate } from '../router.ts';
+import { useRecap } from '../state/recap.ts';
 import { analyzeInWorker } from '../workers/client.ts';
 
 type State =
@@ -15,7 +16,11 @@ type State =
 const numberFormat = new Intl.NumberFormat('id-ID');
 
 export default function Upload() {
-  const [state, setState] = useState<State>({ kind: 'idle' });
+  const { recap, setRecap } = useRecap();
+  // Kembali dari story: tampilkan lagi hasil yang sama, tanpa mengunggah ulang.
+  const [state, setState] = useState<State>(() =>
+    recap ? { kind: 'ready', stats: recap.stats, groupName: recap.groupName } : { kind: 'idle' },
+  );
   const [dragging, setDragging] = useState(false);
   const [typedName, setTypedName] = useState('');
   const cancelRef = useRef<(() => void) | null>(null);
@@ -35,13 +40,12 @@ export default function Upload() {
         setState({ kind: 'error', error: result.error });
         return;
       }
-      // Hasil yang bisa dicek di M3. Dihapus saat halaman story dibangun di M4.
-      console.log('Rewrap Stats', result);
       setState({ kind: 'ready', stats: result.stats, groupName: result.groupName });
     });
   };
 
   const reset = (): void => {
+    setRecap(null);
     setState({ kind: 'idle' });
     if (inputRef.current) inputRef.current.value = '';
   };
@@ -155,9 +159,28 @@ export default function Upload() {
             </div>
           )}
 
-          <button type="button" onClick={reset} className={`self-start ${primaryButton}`}>
-            {copy.upload.another}
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button
+              type="button"
+              disabled={!(state.groupName ?? typedName.trim())}
+              onClick={() => {
+                const groupName = state.groupName ?? typedName.trim();
+                if (!groupName) return;
+                setRecap({ stats: state.stats, groupName });
+                navigate('story');
+              }}
+              className={`${primaryButton} disabled:opacity-40`}
+            >
+              {copy.upload.watch}
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="text-lg font-semibold text-uv underline decoration-2 underline-offset-4"
+            >
+              {copy.upload.another}
+            </button>
+          </div>
         </div>
       )}
     </PageShell>

@@ -20,6 +20,8 @@ export const STOPWORDS: ReadonlySet<string> = new Set([
   'ayo', 'yuk', 'loh', 'lho', 'wah', 'kah', 'pas', 'aku', 'kamu', 'saya', 'gue', 'gua',
   'gw', 'lu', 'lo', 'elu', 'kita', 'kami', 'dia', 'mereka', 'anda', 'kalian', 'mu', 'ku',
   'tau', 'tahu', 'punya', 'semua', 'udh', 'sdh', 'dgn', 'utk', 'tp', 'krn', 'jg', 'aj',
+  // tambahan setelah cek sample asli: partikel yang sering jadi kata favorit
+  'nah', 'yah', 'mah', 'toh', 'kek', 'gini', 'tu', 'ni',
   // tambahan: bahasa Inggris
   'the', 'and', 'you', 'for', 'that', 'this', 'with', 'are', 'was', 'have', 'not', 'but',
   'just', 'what', 'your', 'from', 'they', 'will', 'can', 'its', 'all', 'yes', 'okay',

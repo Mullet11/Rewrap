@@ -60,6 +60,90 @@ export const copy = {
     groupNameHint: 'Nama grup nggak ketemu di nama file. Ketik sendiri, ya.',
     groupNamePlaceholder: 'Misalnya: Geng Kos',
     another: 'Rekap grup lain',
+    watch: 'Tonton rekap',
+  },
+  /**
+   * Copy slide dari rencana.md bagian 8. Placeholder {seperti_ini} diganti
+   * komponen Template, supaya angka dan nama bisa diberi gaya sendiri.
+   */
+  story: {
+    player: {
+      prev: 'Slide sebelumnya',
+      next: 'Slide berikutnya',
+      close: 'Tutup rekap',
+      progress: (current: number, total: number): string => `Slide ${current} dari ${total}`,
+    },
+    opening: {
+      line: 'Rewrap untuk {group}',
+      sub: 'Yuk lihat apa aja yang kejadian di grup ini.',
+    },
+    total: {
+      line: '{total} pesan dalam {days} hari.',
+      average: 'Rata-rata {average} pesan sehari.',
+      mood: {
+        busy: 'Grup ini nggak pernah tidur, ya.',
+        steady: 'Ramainya pas, nggak bikin HP panas.',
+        calm: 'Kalem, tapi tetap hidup.',
+      },
+    },
+    topMembers: {
+      title: 'Yang paling rajin ngetik',
+      count: '{count} pesan',
+      share: '{name} sendirian nyumbang {percent}% isi grup.',
+    },
+    busiestTime: {
+      line: 'Grup paling ramai jam {hour}, apalagi hari {day}.',
+      heatmapLabel: 'Jumlah pesan per hari dan jam',
+      /** Indeks sama dengan Date.getDay(): 0 = Minggu. */
+      days: ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'],
+      daysShort: ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'],
+    },
+    busiestDate: {
+      line: '{date}: {count} pesan dalam sehari.',
+      sub: 'Ada apa sih hari itu?',
+    },
+    favorites: {
+      word: 'Kata yang paling sering diketik: {word} ({count} kali)',
+      emoji: 'Emoji andalan grup: {emoji}',
+    },
+    awards: {
+      'raja-media': {
+        title: 'Raja Media',
+        line: '{name} kirim {count} foto, video, stiker, dan VN.',
+        sub: 'Memori HP-nya aman, kan?',
+      },
+      begadang: {
+        title: 'Si Paling Begadang',
+        line: '{count} pesan dari {name} dikirim antara jam 12 malam sampai jam 4 pagi.',
+        sub: 'Tidurnya kapan, Kak?',
+      },
+      'pembuka-obrolan': {
+        title: 'Pembuka Obrolan',
+        line: 'Tiap grup mulai sepi, {name} yang mancing duluan.',
+        sub: 'Sudah {count} kali dia menghidupkan grup ini.',
+      },
+      'paling-wkwk': {
+        title: 'Si Paling Wkwk',
+        line: '{name} ketawa di chat sebanyak {count} kali.',
+        sub: 'Entah memang lucu, entah cuma biar sopan.',
+      },
+      'tukang-hapus': {
+        title: 'Tukang Hapus Pesan',
+        line: '{name} menarik lagi {count} pesannya.',
+        sub: 'Isinya apa, kita nggak akan pernah tahu.',
+      },
+      'paling-lama-membalas': {
+        title: 'Paling Lama Membalas',
+        line: 'Rata-rata {name} butuh {duration} buat bales chat.',
+        sub: 'Telat sih, tapi akhirnya bales juga.',
+      },
+    },
+    closing: {
+      line: 'Makasih udah ramai bareng di {group}.',
+      sub: 'Simpan kartunya, terus pamerin di story.',
+      replay: 'Lihat lagi',
+      another: 'Rekap grup lain',
+    },
   },
   duration: {
     minutes: (minutes: number): string => `${minutes} menit`,
