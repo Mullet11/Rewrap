@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react';
 
-export type Route = 'landing' | 'tutorial' | 'upload';
+export type Route = 'landing' | 'tutorial' | 'upload' | 'story';
 
 const HASHES: Record<Route, string> = {
   landing: '#/',
   tutorial: '#/cara-export',
   upload: '#/unggah',
+  story: '#/rekap',
 };
 
 function routeFromHash(hash: string): Route {
@@ -29,4 +30,8 @@ export function useRoute(): Route {
 
 export function href(route: Route): string {
   return HASHES[route];
+}
+
+export function navigate(route: Route): void {
+  window.location.hash = HASHES[route];
 }
