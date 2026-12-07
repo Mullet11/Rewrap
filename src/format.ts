@@ -30,3 +30,8 @@ export function formatDate(date: Date): string {
 export function formatHour(hour: number): string {
   return `${String(hour).padStart(2, '0')}.00`;
 }
+
+/** Isi placeholder {seperti_ini} dengan teks biasa. Placeholder tanpa nilai dibiarkan. */
+export function fillTemplate(text: string, values: Record<string, string>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => values[key] ?? match);
+}
