@@ -12,6 +12,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "perf": "node --experimental-strip-types --no-warnings scripts/perf.ts",
     "check:samples": "node --experimental-strip-types --no-warnings scripts/check-samples.ts"
   },
   "dependencies": {
