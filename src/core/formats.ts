@@ -77,11 +77,20 @@ export const MEDIA_SUFFIX_MARKERS: readonly string[] = [
 ];
 
 /** Pola media lain, misalnya export iPhone yang menyertakan file. */
-export const MEDIA_PATTERNS: readonly RegExp[] = [/^<(attached|terlampir): .+>$/i];
+export const MEDIA_PATTERNS: readonly RegExp[] = [
+  /^<(attached|terlampir): .+>$/i,
+  // Android: penanda lain dalam kurung sudut, misalnya "<Video note omitted>" yang tetap
+  // berbahasa Inggris di HP berbahasa Indonesia.
+  /^<[^<>]+ (omitted|tidak disertakan)>$/i,
+  // Android: file yang ikut di export, misalnya kartu kontak "Nama.vcf (file terlampir)".
+  /^.+\.[a-z0-9]{1,5} \((file terlampir|file attached)\)$/i,
+];
 
 /** Penanda pesan yang dihapus. Dicocokkan seperti MEDIA_MARKERS. */
 export const DELETED_MARKERS: readonly string[] = [
   'pesan ini telah dihapus',
+  // Android bahasa Indonesia versi baru (ditemukan di sample asli).
+  'pesan ini dihapus',
   'anda menghapus pesan ini',
   'this message was deleted',
   'you deleted this message',

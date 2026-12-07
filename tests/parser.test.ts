@@ -86,6 +86,48 @@ describe('Android, bahasa Indonesia, 24 jam', () => {
   });
 });
 
+/** Pola dari sample export asli (Android, bahasa Indonesia), isi dikarang ulang. */
+describe('Android, bahasa Indonesia, pola versi baru', () => {
+  const raw = fixture('android-id-baru.txt');
+  const result = parseChat(raw);
+  const { messages } = result;
+
+  it('fixture memakai LRM seperti export asli', () => {
+    expect(raw).toContain(String.fromCharCode(0x200e));
+  });
+
+  it('mengenali semua baris', () => {
+    expect(messages).toHaveLength(10);
+    expect(result.unrecognizedLines).toBe(0);
+  });
+
+  it('menghitung jenis pesan', () => {
+    expect(countByType(messages)).toEqual({ text: 3, media: 2, deleted: 1, system: 4 });
+  });
+
+  it('"Pesan ini dihapus" tanpa kata "telah" dianggap pesan dihapus', () => {
+    expect(at(messages, 4)).toMatchObject({ author: 'Budi', type: 'deleted' });
+  });
+
+  it('"<Video note omitted>" dan kartu kontak terlampir dianggap media', () => {
+    expect(at(messages, 3)).toMatchObject({ author: 'Albin', type: 'media' });
+    expect(at(messages, 5)).toMatchObject({ author: 'Citra', type: 'media' });
+  });
+
+  it('pesan sistem yang diawali LRM tetap pesan sistem', () => {
+    for (const index of [0, 1, 2, 9]) {
+      expect(at(messages, index)).toMatchObject({ author: null, type: 'system' });
+    }
+  });
+
+  it('penanda diedit dibuang, polling dan lokasi tetap teks', () => {
+    expect(at(messages, 6)).toMatchObject({ text: 'jadi bayar kos tanggal berapa', type: 'text' });
+    expect(at(messages, 7)).toMatchObject({ author: 'Budi', type: 'text' });
+    expect(at(messages, 7).text.split('\n')).toHaveLength(4);
+    expect(at(messages, 8)).toMatchObject({ author: 'Citra', type: 'text' });
+  });
+});
+
 describe('Android, bahasa Inggris, 12 jam', () => {
   const result = parseChat(fixture('android-en.txt'));
   const { messages } = result;

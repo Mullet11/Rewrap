@@ -1,0 +1,13 @@
+01/12/25 19.19 - Pesan dan telepon terenkripsi secara end-to-end. Hanya orang di obrolan ini yang bisa membaca, mendengarkan, atau membagikannya. Pelajari selengkapnya.
+01/12/25 19.19 - ‎Albin membuat grup "Geng Kos"
+01/12/25 19.20 - ‎Albin menambahkan Budi dan Citra
+01/12/25 19.21 - Albin: <Video note omitted>
+01/12/25 19.22 - Budi: Pesan ini dihapus
+01/12/25 19.23 - Citra: ‎Kontak Bu Kos.vcf (file terlampir)
+01/12/25 19.24 - Albin: jadi bayar kos tanggal berapa <Pesan ini diedit>
+01/12/25 19.25 - Budi: POLLING:
+bayar kapan?
+OPSI: tanggal 1 (2 suara)
+OPSI: tanggal 5 (1 suara)
+01/12/25 19.26 - Citra: Lokasi terkini dibagikan
+01/12/25 19.27 - ‎Citra mengubah ikon grup ini
