@@ -1,0 +1,19 @@
+# dependencies dan hasil build
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# export chat asli, jangan pernah di-commit
+*.zip
+samples/
+
+# editor dan OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
