@@ -32,7 +32,7 @@ function renderSlide(slide: Slide, recap: Recap, restart: () => void, onAnother:
     case 'award':
       return <AwardSlide award={slide.award} />;
     case 'closing':
-      return <ClosingSlide groupName={groupName} onReplay={restart} onAnother={onAnother} />;
+      return <ClosingSlide recap={recap} onReplay={restart} onAnother={onAnother} />;
   }
 }
 
@@ -59,7 +59,7 @@ export default function Story() {
   if (!recap) return null;
   return (
     <MotionConfig reducedMotion="user">
-      <StoryPlayer slides={slides} onClose={() => navigate('upload')} />
+      <StoryPlayer slides={slides} onClose={() => navigate('summary')} />
     </MotionConfig>
   );
 }

@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 
-export type Route = 'landing' | 'tutorial' | 'upload' | 'story';
+export type Route = 'landing' | 'tutorial' | 'upload' | 'story' | 'summary';
 
 const HASHES: Record<Route, string> = {
   landing: '#/',
   tutorial: '#/cara-export',
   upload: '#/unggah',
   story: '#/rekap',
+  summary: '#/ringkasan',
 };
 
 function routeFromHash(hash: string): Route {
